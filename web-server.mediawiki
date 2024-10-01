@@ -1,0 +1,9 @@
+We want web server with [https://en.wikipedia.org/wiki/JavaScript javascript]
+and [https://en.wikipedia.org/wiki/Common_Gateway_Interface Common Gateway Interface] (CGI) control.
+
+Install [https://www.lighttpd.net/ lighttpd]:
+<pre>
+sudo apt update
+sudo apt install -y lighttpd
+sudo service lighttpd status
+</pre>
