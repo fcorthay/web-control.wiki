@@ -16,6 +16,17 @@ WEB_CONTROL_BASE_DIR=~/Controls/web-control
 ls -l $WEB_CONTROL_BASE_DIR
 </pre>
 
+Change the server's root directory by editing <code>/etc/lighttpd/lighttpd.conf</code>:
+<pre>
+#server.document-root        = "/var/www/html"
+server.document-root        = "/home/control/Controls/web-control"
+</pre>
+
+Restart the server to reflect the new configuration:
+<pre>
+sudo service lighttpd restart
+</pre>
+
 Give the web server user access to the files:
 <pre>
 sudo usermod -a -G users www-data
