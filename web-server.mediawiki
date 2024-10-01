@@ -16,10 +16,13 @@ WEB_CONTROL_BASE_DIR=~/Controls/web-control
 ls -l $WEB_CONTROL_BASE_DIR
 </pre>
 
-Change the server's root directory by editing <code>/etc/lighttpd/lighttpd.conf</code>:
+Change the server's root directory by editing <code>/etc/lighttpd/lighttpd.conf</code> (adapt):
 <pre>
 #server.document-root        = "/var/www/html"
 server.document-root        = "/home/control/Controls/web-control"
+
+#server.port                 = 80
+server.port                 = 8001
 </pre>
 
 Restart the server to reflect the new configuration:
