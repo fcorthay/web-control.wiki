@@ -9,3 +9,18 @@ sudo lighttpd-enable-mod fastcgi
 sudo service lighttpd force-reload
 sudo service lighttpd status
 </pre>
+
+Clone the repository in <code>~/Controls</code> such in order to have the following commands working (or adapt the constant):
+<pre>
+WEB_CONTROL_BASE_DIR=~/Controls/web-control
+ls -l $WEB_CONTROL_BASE_DIR
+</pre>
+
+Give the web server user access to the files:
+<pre>
+sudo usermod -a -G users www-data
+groups www-data
+sudo chgrp -R users $WEB_CONTROL_BASE_DIR
+</pre>
+
+
