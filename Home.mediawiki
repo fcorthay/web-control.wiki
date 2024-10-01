@@ -2,3 +2,8 @@ The web control interface provides the capacity to control a system with the hel
 * buttons
 * sliders
 * SVG graphics
+
+... and maybe even more.
+
+The steps involve to:
+* install a [[web server]]
