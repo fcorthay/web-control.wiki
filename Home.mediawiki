@@ -4,7 +4,7 @@ The web control interface provides the capacity to control a system with the hel
 * SVG graphics
 
 ... and maybe even more.
-<br />
+&nbsp;
 
 The steps involve to:
 * install a [[web server]]
