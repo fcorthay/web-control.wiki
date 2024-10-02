@@ -1,5 +1,8 @@
-We want web server with [https://en.wikipedia.org/wiki/JavaScript javascript]
+We want web server with [https://en.wikipedia.org/wiki/JavaScript javascript],
+[https://en.wikipedia.org/wiki/CSS Cascading Style Sheets] (CSS)
 and [https://en.wikipedia.org/wiki/Common_Gateway_Interface Common Gateway Interface] (CGI) control.
+
+= lighhtpd =
 
 Install [https://www.lighttpd.net/ lighttpd] and [https://en.wikipedia.org/wiki/FastCGI FastCGI] :
 <pre>
@@ -37,4 +40,24 @@ groups www-data
 sudo chgrp -R users $WEB_CONTROL_BASE_DIR
 </pre>
 
+= jQuery =
 
+[https://jquery.com/ jQuery] is a JavaScript library which simplifies the writing of the web pages.
+It provides, under others, a simple instanciation of buttons and sliders.
+
+The repository comes with <code>jquery-3.7.1.min.js</code> which has been renamed as <code>jquery.js</code>.
+This allows to [https://jquery.com/download/ download] a new version of jQuery, rename it in the same way
+and use it without any change in the HTML code.
+
+= Simple page =
+
+The file <code>Test/singleLight.html</code> provides a page with an SVG graphics (a rectangle)
+and a button which toggles its icon on every click.
+
+Navigate to it with a web browser (adapt server name) and test it:
+<pre>
+http://persephone.local:8001/Test/singleLight.html
+</pre>
+
+Pressing <code>Ctl-Shift-C</code> opens the developer tools.
+In Firefox or Chrome, the <code>Console</code> tab shows the log, with a new line every button click.
