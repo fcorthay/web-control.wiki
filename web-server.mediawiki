@@ -51,6 +51,8 @@ and use it without any change in the HTML code.
 
 = Simple page =
 
+== HTML ==
+
 The file <code>Test/singleLight.html</code> provides a page with an SVG graphics (a rectangle)
 and a button which toggles its icon on every click.
 
@@ -61,3 +63,22 @@ http://persephone.local:8001/Test/singleLight.html
 
 In Firefox or Chrome, pressing <code>Ctl-Shift-C</code> opens the developer tools.
 The <code>Console</code> tab shows the log, with a new line every button click.
+
+== Sending commands ==
+
+Sending commands is done via a <code>PUT</code> request to the
+[https://github.com/fcorthay/xPL/wiki/central#user-content-REST_home_state_interface xPL REST server].
+In the HTML file, the constant <code>homeControlUrl</code> has to be adapted to the installation of
+the [https://github.com/fcorthay/xPL xPL control system].
+
+Obviously, the <code>sendCommand</code> function can be updated to use other control systems.
+
+== Updating buttons ==
+
+Updating the buttons can be done with the help of polling or by listening to a socket,
+e.g. with a [https://en.wikipedia.org/wiki/WebSocket WebSocket].
+
+The choice here has been to poll the state with <code>GET</code> requests to the
+[https://github.com/fcorthay/xPL/wiki/central#user-content-REST_home_state_interface xPL REST server].
+
+Here also, the <code>updateValue</code> function can be modified to work with other control systems.
