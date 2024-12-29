@@ -4,6 +4,8 @@ and [https://en.wikipedia.org/wiki/Common_Gateway_Interface Common Gateway Inter
 
 = lighhtpd =
 
+== Server ==
+
 Install [https://www.lighttpd.net/ lighttpd] and [https://en.wikipedia.org/wiki/FastCGI FastCGI] :
 <pre>
 sudo apt update
@@ -38,11 +40,39 @@ Restart the server to reflect the new configuration:
 sudo service lighttpd restart
 </pre>
 
+== File access ==
+
 Give the web server user access to the files:
 <pre>
 sudo usermod -a -G users www-data
 groups www-data
 sudo chgrp -R users $WEB_CONTROL_BASE_DIR
+</pre>
+
+Allow the execution of CGI scripts by changing/adding the following in <code>/etc/lighttpd/lighttpd.conf</code>:
+<pre>
+#static-file.exclude-extensions = ( ".php", ".pl", ".fcgi" )
+static-file.exclude-extensions = ( ".php", ".pl", ".py", ".fcgi", ".cgi" )
+
+cgi.assign = (
+        ".cgi" => "/usr/bin/perl",
+        ".py" => "/usr/bin/python"
+)
+
+#server.modules += (
+#        "mod_dirlisting",
+#        "mod_staticfile",
+#)
+server.modules += (
+        "mod_dirlisting",
+        "mod_staticfile",
+        "mod_cgi",
+)
+</pre>
+
+Restart the web server:
+<pre>
+sudo service lighttpd restart
 </pre>
 
 = jQuery =
@@ -87,3 +117,10 @@ The choice here has been to poll the state with <code>GET</code> requests to the
 [https://github.com/fcorthay/xPL/wiki/central#user-content-REST_home_state_interface xPL REST server].
 
 Here also, the <code>updateValue</code> function can be modified to work with other control systems.
+
+= CGI =
+
+Install the perl module:
+<pre>
+sudo apt install libimage-size-perl
+</pre>
